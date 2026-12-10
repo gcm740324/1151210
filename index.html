@@ -92,5 +92,67 @@
 </body>
 </html>"""
 
-with open('index.html', 'w', encoding='utf-8') as f:
-    f.write(html_content)
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{target_location} 天氣儀表板</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen font-sans py-10">
+    <div class="max-w-4xl mx-auto px-4">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-8 text-white shadow-xl mb-8 relative overflow-hidden">
+            <div class="relative z-10">
+                <p class="text-blue-100 text-sm font-semibold uppercase tracking-wider">即時氣象與天氣預報</p>
+                <h1 class="text-4xl font-black mt-2">{target_location} 天氣儀表板</h1>
+                <p class="text-blue-100 mt-2 text-sm">數據來源：中央氣象署 Open Data API</p>
+            </div>
+            <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl font-bold">CWA</div>
+        </div>
+
+        <!-- Realtime Cards -->
+        <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">📍 即時觀測資訊</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            {realtime_html}
+        </div>
+
+        <!-- Grid Layout for Advice and Forecast -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Left: Advice -->
+            <div class="md:col-span-1 bg-white p-6 rounded-3xl shadow-lg border border-gray-100">
+                <h3 class="text-lg font-bold text-amber-800 mb-4 flex items-center gap-2">
+                    💡 外出注意事項
+                </h3>
+                <ul class="space-y-3">
+                    {advice_list_html or "<li class='text-gray-500'>目前無特定外出建議。</li>"}
+                </ul>
+            </div>
+
+            <!-- Right: Forecast Table -->
+            <div class="md:col-span-2 bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden">
+                <div class="p-6 border-b border-gray-100">
+                    <h3 class="text-lg font-bold text-gray-800">🔮 未來 36 小時天氣預報</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-gray-500 uppercase text-xs font-semibold">
+                                <th class="px-6 py-3 border-b border-gray-100">時間區間</th>
+                                <th class="px-6 py-3 border-b border-gray-100">天氣狀況</th>
+                                <th class="px-6 py-3 border-b border-gray-100">降雨機率</th>
+                                <th class="px-6 py-3 border-b border-gray-100">氣溫範圍</th>
+                                <th class="px-6 py-3 border-b border-gray-100">舒適度</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {forecast_rows}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
